@@ -4,7 +4,7 @@ Home
 * Subnetting  
 
 Protocols
-* BGP
+* [BGP](bgp)
 * DNS
 * HTTP/HTTPS
 * SMTP
