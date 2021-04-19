@@ -1,6 +1,5 @@
-# BGP
-**Sources:** [1][bgp-1],  
-Border Gateway Protocol (BGP) is a standardized exterior gateway protocol designed to exchange routing and reachability information among autonomous systems (AS) [<sup>1</sup>][ext-1] on the Internet. BGP is classified as a path-vector routing protocol, and it makes routing decisions based on paths, network policies, or rule-sets configured by a network administrator.
+# BGP 
+Border Gateway Protocol (BGP)[<sup>1</sup>][bgp-1] is a standardized exterior gateway protocol designed to exchange routing and reachability information among autonomous systems (AS) [<sup>2</sup>][ext-1] on the Internet. BGP is classified as a path-vector routing protocol, and it makes routing decisions based on paths, network policies, or rule-sets configured by a network administrator.
 
 ### History
 BGP was first described in 1989 in RFC 1105, and has been in use on the Internet since 1994.  
@@ -23,9 +22,11 @@ There are 2 flavors of BGP.
 2. **eBGP** - Used for routing across the Internet.
 
 ### Vulnerablities
-**Sources:** [1][vuln-1], 
+There are two Major types of BGP vulnerabilities
+1. [Prefix Hijack Attacks](#prefix-hijack-attacks)
+2. [Route Leaks and Fat Finger Syndrome](#route-leaks-and-fat-finger-syndrome)
 
-The risks in BGP arise from three fundamental vulnerabilities:
+The risks in BGP arise from three fundamental vulnerabilities:[<sup>3</sup>][vuln-1]
 
 1. BGP has no internal mechanism that provides strong protection of the integrity, freshness, and peer entity authenticity of the messages in peer-peer BGP communications.
 2. No mechanism has been specified within BGP to validate the authority of an AS to announce NLRI information.
@@ -40,7 +41,7 @@ Solutions like Resource Public Key Infrastructure (RPKI) and BGPsec path validat
 #### Prefix Hijack Attacks
 Prefix hijacks are deliberate intentional generation of bogus routing information.
 
-The attacker could announce routes to disrupt the services running on top of the IP space covered by the routes, or hijack the traffic to analyze confidential information flowing towards that service. The attacker could also simply announce routes with a crafted AS path to show fake neighboring connections in famous websites, like the BGP toolkit of Hurricane Electric. Or even worse, the attacker could hijack the traffic to manipulate the flowing packets at his/her will, or simply want to exploit unused routes to generate spam.
+The attacker could announce routes to disrupt the services running on top of the IP space covered by the routes, or hijack the traffic to analyze confidential information flowing towards that service. The attacker could also simply announce routes with a crafted AS path to show fake neighboring connections in famous websites, like the BGP toolkit of Hurricane Electric[<sup>4</sup>][bgp-3]. Or even worse, the attacker could hijack the traffic to manipulate the flowing packets at his/her will, or simply want to exploit unused routes to generate spam.
 
 ![prefix-hijack-attacks-1](https://github.com/aRustyDev/dg-univ/blob/main/01-junior-lvl/imgs/prefix-hijack-attack.webp "Prefix Hijack Attacks")
 
@@ -94,6 +95,7 @@ This was the case of the route leak we discussed in our June blog, which affecte
 
 [bgp-1]: https://en.wikipedia.org/wiki/Border_Gateway_Protocol
 [bgp-2]: https://blog.catchpoint.com/2019/10/25/vulnerabilities-of-bgp/
+[bgp-3]: https://bgp.he.net/
 
 [vuln-1]: https://tools.ietf.org/html/rfc4272
 [vuln-x]: https://www.blackhat.com/presentations/bh-usa-03/bh-us-03-convery-franz-v3.pdf
