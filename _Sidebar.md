@@ -6,6 +6,6 @@ Home
 
 Protocols
 * [BGP](bgp)
-* DNS
+* [DNS](dns)
 * HTTP/HTTPS
 * SMTP
