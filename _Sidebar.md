@@ -1,6 +1,7 @@
 Home  
 Networking
-* Subnetting
+* Subnetting  
+
 Protocols
 * BGP
 * DNS
