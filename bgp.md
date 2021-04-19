@@ -4,14 +4,17 @@ Border Gateway Protocol (BGP)[<sup>1</sup>][bgp-1] is a standardized exterior ga
 ### History
 BGP was first described in 1989 in RFC 1105, and has been in use on the Internet since 1994.  
 IPv6 BGP was first defined in RFC 1883 in 1995, and it was improved to RFC 2283 in 1998.  
-The current version of BGP is version 4 (BGP4), which was published as RFC 4271 in 2006.  
-* [RFC 1883][rfc-1883] - 
-* [RFC 2283][rfc-2283] - 
-* [RFC 4271][rfc-4271] - Corrected errors, clarified ambiguities and updated the specification with common industry practices. 
-* [RFC 4272][vuln-1] - 
-  * The major enhancement was the support for CIDR and use of route aggregation to decrease the size of routing tables.
-* Allows BGP4 to carry a wide range of IPv4 and IPv6 "address families".
-* Also called Multiprotocol Extensions which is Multiprotocol BGP (MP-BGP).
+The current version of BGP is version 4 (BGP4), which was published as RFC 4271 in 2006.   
+
+[**RFC 2283**][rfc-2283]  
+> Defines multi-protocol extensions for BGP-4 enable it to carry routing information for multiple network layer protocols (e.g., IPv6, IPX, etc...). Also called Multiprotocol Extensions which is Multiprotocol BGP (MP-BGP).  
+
+[**RFC 4271**][rfc-4271]   
+> Corrected errors, clarified ambiguities and updated the specification with common industry practices. Discusses the Border Gateway Protocol (BGP), which is an inter-autonomous system routing protocol.  
+
+[**RFC 4272**][vuln-1]   
+> Discusses some of the security issues with BGP routing data dissemination.  This document does not discuss security issues with forwarding of packets. The major enhancement was the support for CIDR and use of route aggregation to decrease the size of routing tables.  
+
 
 ### How does this impact Routing?
 BGP is the protocol that helps to determine & update routes between internet gateway routers.  
@@ -24,7 +27,7 @@ There are 2 flavors of BGP.
 ### Vulnerablities
 There are two Major types of BGP vulnerabilities
 1. [Prefix Hijack Attacks](#prefix-hijack-attacks)
-2. [Route Leaks and Fat Finger Syndrome](#route-leaks-and-fat-finger-syndrome)
+2. [Route Leaks](#route-leaks-and-fat-finger-syndrome) (Fat Finger Syndrome)
 
 The risks in BGP arise from three fundamental vulnerabilities:[<sup>3</sup>][vuln-1]
 
@@ -102,6 +105,5 @@ This was the case of the route leak we discussed in our June blog, which affecte
 
 [rfc-4271]: https://tools.ietf.org/html/rfc4271
 [rfc-2283]: https://tools.ietf.org/html/rfc2283
-[rfc-1883]: https://tools.ietf.org/html/rfc1883
 
 [ext-1]: ASNs.md
