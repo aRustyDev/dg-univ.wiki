@@ -1,6 +1,6 @@
 Subnetting
 * NFLB  
-[Unicast](ipv6-unicast)  
-[Multicast](ipv6-multicast)  
-[BGP](protocols-bgp)  
+[Unicast](unicast)  
+[Multicast](multicast)  
+[BGP](bgp)  
 [ASN](asn)  
