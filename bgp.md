@@ -42,7 +42,7 @@ Prefix hijacks are deliberate intentional generation of bogus routing informatio
 
 The attacker could announce routes to disrupt the services running on top of the IP space covered by the routes, or hijack the traffic to analyze confidential information flowing towards that service. The attacker could also simply announce routes with a crafted AS path to show fake neighboring connections in famous websites, like the BGP toolkit of Hurricane Electric. Or even worse, the attacker could hijack the traffic to manipulate the flowing packets at his/her will, or simply want to exploit unused routes to generate spam.
 
-![prefix-hijack-attacks-1](imgs/prefix-hijack-attack.webp "Prefix Hijack Attacks")
+![prefix-hijack-attacks-1](https://github.com/aRustyDev/dg-univ/blob/main/01-junior-lvl/imgs/prefix-hijack-attack.webp "Prefix Hijack Attacks")
 
 **Example 1: (Above)**  
 AS 5 is a malicious attacker and is connected to the Internet via two providers: AS 2 and AS 3. AS 1 is customer of AS 2 and provider of AS 3, while AS 4 is a peer of AS 2 and AS 2 is provider of AS 3. Finally, we assume that AS 2 has properly set its incoming BGP filters, while AS 1 and AS 3 have a loose filter configuration (if any).  
@@ -59,7 +59,7 @@ The amount of AS’s redirecting their traffic towards the attacker will depend 
 In this scenario it is possible to identify the attacker.  
 By checking BGP packets involving P, either from route collectors via post-mortem analysis Or from dedicated real-time BGP monitoring systems, or customer complaints, when traffic is not re-directed to the original owner.
 
-![prefix-hijack-attacks-2](imgs/prefix-hijack-attack-2.webp "Prefix Hijack Attacks")
+![prefix-hijack-attacks-2](https://github.com/aRustyDev/dg-univ/blob/main/01-junior-lvl/imgs/prefix-hijack-attack-2.webp "Prefix Hijack Attacks")
 
 **Example 2: (Above)**  
 
@@ -73,7 +73,7 @@ Again, note that in this scenario it is still possible to identify the attacker 
 
 An example of a route leak which falls perfectly in this scenario is the infamous hijack of YouTube prefixes by Pakistan Telecom back in late February 2008. In that case, Pakistan Telecom attempted to blackhole traffic towards 208.65.153.0/24 by announcing routes where Pakistan Telecom was appearing as the origin AS to fulfill a censorship request from the Pakistan government. The problem is that they also announced this route to its provider PCCW, which didn’t apply proper filters and caused a domino effect, causing about 3 hours of service disruption to YouTube.
 
-![prefix-hijack-attacks-3](imgs/prefix-hijack-attack-3.webp "Prefix Hijack Attacks")
+![prefix-hijack-attacks-3](https://github.com/aRustyDev/dg-univ/blob/main/01-junior-lvl/imgs/prefix-hijack-attack-3.webp "Prefix Hijack Attacks")
 
 Consider now the above scenario. AS 5 is now smart enough to forge a fake AS path in the Update message by keeping the AS of the real owner at the end of the AS path as well as the original provider of the real owner (AS 2).
 
@@ -82,7 +82,7 @@ The propagation of the attack is the same as the previous examples, but now the 
 #### Route Leaks and Fat Finger Syndrome
 Route leaks are unintentional generation of bogus routing information caused by router misconfigurations, such as typos in the filter configuration or mis-origination of someone’s else network (fat finger). Even if unintentional, the consequences of a route leak can be the same as the prefix hijacks.
 
-![route-leak-fat-finger-1](imgs/route-leak-fat-finger-1.webp "Route Leak Fat Finger Syndrome")
+![route-leak-fat-finger-1](https://github.com/aRustyDev/dg-univ/blob/main/01-junior-lvl/imgs/route-leak-fat-finger-1.webp "Route Leak Fat Finger Syndrome")
 
 Consider the very same topology we used in the prefix hijack examples, with the difference that AS 5 is now a normal network operator which simply applied wrong BGP filters, such as “accept everything from my provider, announce everything to my provider.” This is sadly not an uncommon case, and it is an error that several AS’s can do when switching from a single provider (where this rule works fine) to multiple providers (where this rule would make the AS a transit of each provider).
 
